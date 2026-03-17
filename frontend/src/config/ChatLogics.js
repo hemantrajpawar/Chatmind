@@ -1,67 +1,66 @@
-export const isSameSenderMargin = (messages, m, i, userId) => {
-  // console.log(i === messages.length - 1);
+// ================= Message layout helpers =================
 
-  if (
-    i < messages.length - 1 &&
-    messages[i + 1].sender._id === m.sender._id &&
-    messages[i].sender._id !== userId
-  )
-    return 33;
-  else if (
-    (i < messages.length - 1 &&
-      messages[i + 1].sender._id !== m.sender._id &&
-      messages[i].sender._id !== userId) ||
-    (i === messages.length - 1 && messages[i].sender._id !== userId)
-  )
-    return 0;
-  else return "auto";
+export const getMessageMargin = (messages, message, index, userId) => {
+  const nextMessageSameSender =
+    index < messages.length - 1 &&
+    messages[index + 1]?.sender?._id === message.sender?._id;
+
+  const isOwnMessage = message.sender?._id === userId;
+
+  if (!isOwnMessage && nextMessageSameSender) return 32;
+  if (!isOwnMessage) return 0;
+
+  return "auto";
 };
 
-export const isSameSender = (messages, m, i, userId) => {
+export const shouldShowAvatar = (messages, message, index, userId) => {
+  const isLastMessage = index === messages.length - 1;
+  const nextSenderDifferent =
+    !isLastMessage &&
+    messages[index + 1]?.sender?._id !== message.sender?._id;
+
   return (
-    i < messages.length - 1 &&
-    (messages[i + 1].sender._id !== m.sender._id ||
-      messages[i + 1].sender._id === undefined) &&
-    messages[i].sender._id !== userId
+    message.sender?._id !== userId &&
+    (isLastMessage || nextSenderDifferent)
   );
 };
 
-export const isLastMessage = (messages, i, userId) => {
-  return (
-    i === messages.length - 1 &&
-    messages[messages.length - 1].sender._id !== userId &&
-    messages[messages.length - 1].sender._id
-  );
+export const isSameUserAsPrevious = (messages, message, index) => {
+  if (index === 0) return false;
+  return messages[index - 1]?.sender?._id === message.sender?._id;
 };
 
-export const isSameUser = (messages, m, i) => {
-  return i > 0 && messages[i - 1].sender._id === m.sender._id;
+// ================= Chat helpers =================
+
+export const getChatPartnerName = (loggedUser, users) =>
+  users.find((u) => u._id !== loggedUser._id)?.name;
+
+export const getChatPartner = (loggedUser, users) =>
+  users.find((u) => u._id !== loggedUser._id);
+
+// ================= Date helpers =================
+
+export const formatTime = (isoDate) => {
+  if (!isoDate) return "";
+
+  return new Intl.DateTimeFormat("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(isoDate));
 };
 
-export const getSender = (loggedUser, users) => {
-  return users[0]._id === loggedUser._id ? users[1].name : users[0].name;
+export const formatDateTimeIST = (isoDate) => {
+  if (!isoDate) return "";
+
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Asia/Kolkata",
+  }).format(new Date(isoDate));
 };
-
-export const getSenderFull = (loggedUser, users) => {
-  return users[0]._id === loggedUser._id ? users[1] : users[0];
-};
-
-
-
-export const createdAt = (user) => {
-const createdAt = new Date(user.createdAt);
-const options = {
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: true,
-  timeZone: "Asia/Kolkata",
-};
-
-const formatter = new Intl.DateTimeFormat("en-IN", options);
-const formattedDate = formatter.format(createdAt);
-return formattedDate;
-  
-}

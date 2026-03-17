@@ -4,17 +4,31 @@ const ErrorHandler  = require("../appUtills/error");
 const userModel = require("../model/UserModel");
 
 
-exports.authentication = asyncWrapper( async (req , res , next) =>{
-const token = req.cookies.token;
-if (!token) {
-  return next(new ErrorHandler("Please Login to access this resource", 401));
-}
+exports.authentication = asyncWrapper(async (req, res, next) => {
+  let token;
 
-const decodeToken = jwt.verify(token, process.env.JWT_SECRET);
+  if (req.cookies.token) {
+    token = req.cookies.token;
+  } else if (
+    req.headers.authorization &&
+    req.headers.authorization.startsWith("Bearer")
+  ) {
+    token = req.headers.authorization.split(" ")[1];
+  }
 
+  if (!token) {
+    return next(new ErrorHandler("Please Login to access this resource", 401));
+  }
 
-  // get user data  & store as {req.user} using user_Id from decodeToken added as payload while token created
- req.user = await userModel.findById(decodeToken.id);
+  const decodeToken = jwt.verify(token, process.env.JWT_SECRET);
+
+  // get user data
+  req.user = await userModel.findById(decodeToken.id);
+
+  if (!req.user) {
+    return next(new ErrorHandler("User not found or session expired", 401));
+  }
+
   next();
    
 });

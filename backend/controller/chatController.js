@@ -22,18 +22,7 @@ exports.getCreateChatController = asyncWrapper(async (req, res, next) => {
     ],
   })
     .populate("users", "-password") // users all info exclude password
-    .populate("latestMessage"); //  messageModel data
-
- 
-
-
-
-  isChat = await userModel.populate(isChat, {
-    path: "latestMessage.sender", // sender from messageModel
-    select: "name avatar email", // get that senders deatils
-  });
-
-
+    .populate("latestMessage.sender" , "name avatar email" ); //  messageModel data
 
   // if aleady chat available then send data else create a new chat between two sender or logged in user
   if (isChat) {
@@ -77,9 +66,8 @@ exports.createGroupChat  = asyncWrapper(async( req , res  , next) =>{
       return next(
         new ErrorHandler("More than 2 users are required to form a group chat" , 400)
       ); 
-  }
-
-         // add logged user or who is looged in into group as well beacuse he is cerating group thoug  he will admin as well.
+  } 
+         // add logged user or who is loged in into group as well beacuse he is cerating group thoug  he will admin as well.
       users.push(req.user);
 
   try {
@@ -229,7 +217,4 @@ exports.getAllChats  =  asyncWrapper( async (req , res , next) =>{
   }
     res.status(200).json(results);
 }
-)
-
-
-
+) 

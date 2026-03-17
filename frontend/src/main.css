@@ -1,0 +1,198 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+:root {
+  --bg-deep: #0a0b10;
+  --bg-panel: rgba(17, 18, 27, 0.75);
+  --bg-card: rgba(30, 31, 48, 0.5);
+
+  --accent: #6366f1;
+  --accent-glow: rgba(99, 102, 241, 0.35);
+  --accent-light: #818cf8;
+
+  --text-main: #f8fafc;
+  --text-dim: #94a3b8;
+  --text-dark: #1e293b;
+
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.light-mode {
+  --bg-deep: #f8f7f4;
+  /* Milder, warmer off-white */
+  --bg-panel: rgba(255, 254, 252, 0.9);
+  /* Soft ivory */
+  --bg-card: rgba(245, 244, 240, 0.85);
+  /* Slightly deeper mild tone */
+
+  --text-main: #2c2926;
+  /* Slightly warmer dark for readability */
+  --text-dim: #5c5956;
+
+  --glass-border: rgba(44, 41, 38, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(44, 41, 38, 0.05);
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.logo-text {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* =======================
+   Premium Utilities
+   ======================= */
+
+.glass {
+  background: var(--bg-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+
+.glass-card:hover {
+  background: rgba(45, 46, 70, 0.6);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* =======================
+   Buttons
+   ======================= */
+
+.btn-premium {
+  padding: 12px 26px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  color: white;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 25px -5px var(--accent-glow);
+  letter-spacing: 0.5px;
+}
+
+.btn-premium:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 20px 35px -10px var(--accent-glow);
+  filter: brightness(1.1);
+}
+
+.btn-premium:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn-action {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  color: var(--text-dim);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-action:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent-light);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+/* =======================
+   Scrollbar
+   ======================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.input-modern {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(15, 16, 22, 0.6);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  color: white;
+  outline: none;
+  transition: var(--transition);
+}
+
+.input-modern:focus {
+  border-color: var(--accent);
+  background: rgba(15, 16, 22, 0.8);
+  box-shadow: 0 0 10px var(--accent-glow);
+}

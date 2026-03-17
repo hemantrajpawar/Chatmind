@@ -15,11 +15,10 @@ const chatRuote = require("./route/chatRoute");
 const messageRoute = require("./route/messageRoutes");
 dotenv.config();
 app.use(cookieParser());
-app.use(express.json());
-app.use(bodyParser.json({ limit: "50mb" }));
+app.use(cors({ origin: "http://localhost:5172", credentials: true }));
+app.use(express.json({ limit: "50mb" }));
 app.use(bodyParser.urlencoded({ limit: "50mb", extended: true }));
 app.use(fileUpload());
-app.use(errorMiddleware);
 
 
 //this is for logging the incoming request
@@ -31,7 +30,9 @@ app.use(errorMiddleware);
 app.use("/api/user", userRoute);
 app.use("/api/chat", chatRuote);
 app.use("/api/message", messageRoute);
-app.use(cors());
+
+// Error handler must come AFTER routes
+app.use(errorMiddleware);
 // conncet with cloudinary
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_NAME,
@@ -66,8 +67,8 @@ const server = app.listen(PORT, () =>
 const io = require("socket.io")(server, {
   pingTimeout: 60000,
   cors: {
-    origin: "http://localhost:3000",
-    // credentials: true,
+    origin: "http://localhost:5172",
+    credentials: true,
   },
 });
 
@@ -78,10 +79,10 @@ io.on("connection", (socket) => {
     socket.emit("connected");
   });
   // join room
-  socket.on("join chat", (room) => {
-    socket.join(room);
-    console.log("User Joined Room: " + room);
-  });
+  socket.on("join chat", (room) => { 
+    socket.join(room); 
+    console.log("User Joined Room: " + room); 
+  }); 
 
   // typing message
   socket.on("typing", (room) => socket.in(room).emit("typing"));
@@ -95,7 +96,7 @@ io.on("connection", (socket) => {
     if (!chat.users) return console.log("chat.users not defined");
     // loop through all users in chat and send message to each of them individually
     chat.users.forEach((user) => {
-      // if user is not sender then send message to that user  else return
+      // if user is not sender then send message to that user  else return 
       if (user._id == newMessageRecieved.sender._id) return; // if user is sender then return
 
       socket.in(user._id).emit("message recieved", newMessageRecieved);

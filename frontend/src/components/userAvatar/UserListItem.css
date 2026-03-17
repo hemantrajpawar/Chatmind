@@ -1,0 +1,53 @@
+.user-list-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.user-list-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent);
+  transform: translateX(5px);
+  box-shadow: 0 15px 35px -15px rgba(0, 0, 0, 0.6);
+}
+
+body.light-mode .user-list-item:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.uli-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 2px solid var(--glass-border);
+  background: var(--bg-deep);
+}
+
+.uli-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.uli-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.uli-email {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  font-weight: 500;
+}

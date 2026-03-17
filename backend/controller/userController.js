@@ -7,7 +7,7 @@ const userModel = require("../model/UserModel");
  
  
 
-//>>>>>>get all search user expect this user <<<<<<<<<
+//>>>>>>>get all search user expect this user <<<<<<<<<
 //@description     Get or Search all users
 //@route           GET /api/user?search=
 //@access          Public
@@ -18,18 +18,15 @@ exports.allSearchUser = asyncWrapper(async (req, res) => {
   const keyword = req.query.search
     ? {
         $or: [
-          {
-            name: { $regex: req.query.search, $options: "i" }, // search by name (case-insensitive)
-          },
-          {
-            email: { $regex: req.query.search, $options: "i" }, // search by email (case-insensitive)
-          },
+          { name: { $regex: req.query.search, $options: "i" } },
+          { email: { $regex: req.query.search, $options: "i" } },
         ],
       }
     : {};
 
-  // Find all users that match the search criteria, excluding[$ne: not equals] the currently logged-in user (req.user)
-  const users = await UserModel.find(keyword).find({
+  // Find all matches excluding the currently logged-in user
+  const users = await UserModel.find({
+    ...keyword,
     _id: { $ne: req.user._id },
   });
 
@@ -43,20 +40,9 @@ exports.allSearchUser = asyncWrapper(async (req, res) => {
 //@route           POST /api/user/
 //@access          Public
 exports.registerUser = asyncWrapper(async (req, res, next) => {
-  // cloudinary config for image upload to cloudinary server 
-
-
-  const myCloud = await cloudinary.v2.uploader.upload(req.body.pic, {
-    folder: "profile",
-    width: 150,
-    crop: "scale",
-  }); 
- 
-    
- 
-
-  const { name, email, password } = req.body;
+  const { name, email, password, pic } = req.body;
   
+  // Validate required fields FIRST before anything else
   if (!name || !email || !password) {
     return next(new ErrorHandler("Please Enter all the Feilds", 400));
   }   
@@ -67,16 +53,33 @@ exports.registerUser = asyncWrapper(async (req, res, next) => {
     return next(new ErrorHandler("User already exists", 400));
   }
 
+  // Handle cloudinary upload only if pic is provided
+  let profilePic = "https://icon-library.com/images/anonymous-avatar-icon/anonymous-avatar-icon-25.jpg";
+  
+  if (pic) {
+    try {
+      const myCloud = await cloudinary.v2.uploader.upload(pic, {
+        folder: "profile",
+        width: 150,
+        crop: "scale",
+      });
+      profilePic = myCloud.secure_url;
+    } catch (uploadErr) {
+      console.log("Cloudinary upload error:", uploadErr.message);
+      return next(new ErrorHandler("Image upload failed, please try again", 500));
+    }
+  }
+
   const user = await UserModel.create({
     name,
     password,
     email,
-    pic: myCloud.secure_url,
+    pic: profilePic,
   });
 
 
   if (user) {
-  sendJwtToekn(user, 201, res);
+    sendJwtToekn(user, 201, res);
   } else {
     console.log("error");
     return next(new ErrorHandler("Bad request", 400));
@@ -111,9 +114,7 @@ exports.loginController = asyncWrapper(async (req, res, next) => {
 
 
 exports.logoutUser = asyncWrapper(async (req , res) =>{
-
-   
-
+ 
    const options = {
      expires: new Date(
        Date.now()
@@ -138,3 +139,33 @@ exports.loadUser = asyncWrapper (async( req , res) =>{
 
    res.send(user);
 })
+
+// >>>>>> Update User Profile <<<<<<<<
+//@description     Update user profile (pic)
+//@route           PUT /api/user/update
+//@access          Protected
+exports.updateProfile = asyncWrapper(async (req, res, next) => {
+  const { pic } = req.body;
+
+  if (!pic) {
+    return next(new ErrorHandler("Please provide a picture", 400));
+  }
+
+  try {
+    const myCloud = await cloudinary.v2.uploader.upload(pic, {
+      folder: "profile",
+      width: 150,
+      crop: "scale",
+    });
+
+    const updatedUser = await UserModel.findByIdAndUpdate(
+      req.user._id,
+      { pic: myCloud.secure_url },
+      { new: true, runValidators: true }
+    );
+
+    res.status(200).json(updatedUser);
+  } catch (error) {
+    return next(new ErrorHandler(error.message, 500));
+  }
+});

@@ -1,0 +1,23 @@
+.emoji-panel {
+    background: #28293d;
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #555770;
+  }
+  
+  .emoji-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  
+  .emoji-btn:hover {
+    transform: scale(1.25);
+  }

@@ -14,11 +14,8 @@ exports.getAllMessage = asyncWrapper(async (req, res, next) => {
     .populate("sender", "name pic email")
     .populate("chat");
 
-  if (!messages) {
-    return next(new ErrorHandler("Chat id not found", 404));
-  }
- res.json(messages);
-});
+  res.json(messages);
+}); 
 
 //@description     Create New Message
 //@route           POST /api/Message/
@@ -45,7 +42,7 @@ exports.sendMessage = asyncWrapper(async (req, res, next) => {
   message = await userModel.populate(message, {
     path: "chat.users",
     select: "name pic email",
-  });
+  }); 
 
 
   // now update lastest message  beacuse when user communicate everytime lastest message will change

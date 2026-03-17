@@ -1,0 +1,68 @@
+.scrollable-chat {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 2px;
+}
+
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  margin-right: 10px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 1px solid var(--glass-border);
+  transition: var(--transition);
+  background: var(--bg-deep);
+}
+
+.message-avatar:hover {
+  transform: scale(1.1);
+  border-color: var(--accent);
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.message-bubble.own {
+  background: var(--accent);
+  color: white;
+  border-radius: 20px 20px 4px 20px;
+  margin-left: auto;
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.message-bubble.other {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px 20px 20px 4px;
+}
+
+.message-time {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.6;
+  margin-top: 4px;
+  display: block;
+  text-align: right;
+}
+
+.own .message-time {
+  color: rgba(255, 255, 255, 0.7);
+}

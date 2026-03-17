@@ -4,7 +4,7 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "start": "node backend/app.js",
+    "start": "nodemon backend/app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "itsCodeWithDEv",
@@ -13,6 +13,7 @@
     "@strapi/provider-upload-cloudinary": "^4.10.1",
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.2",
+    "cloudinary": "^2.9.0",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
     "dotenv": "^16.0.3",
@@ -20,6 +21,7 @@
     "express-fileupload": "^1.4.0",
     "jsonwebtoken": "^9.0.0",
     "mongoose": "^7.1.0",
+    "nodemon": "^3.1.14",
     "socket.io": "^4.6.1"
   }
 }
