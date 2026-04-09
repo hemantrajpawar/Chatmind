@@ -19,11 +19,6 @@ ChatMind is a robust, full-stack real-time chat application built with the MERN 
 
 ---
 
-## 📸 Demo
-![Demo](./gif/demo.gif)
-
----
-
 ## 🚀 Getting Started
 
 To run ChatMind locally, follow these steps:
